@@ -1,0 +1,26 @@
+DATA CLEANING REPORT
+====================
+Input rows: 500
+Input columns: 19
+Duplicate rows removed: 0
+
+Missing values before imputation:
+- Income: 39
+- Credit_Score: 2
+- Loan_Balance: 29
+
+Actions performed:
+- Removed fully duplicated rows (if any).
+- Trimmed whitespace in text columns.
+- Standardized EMP/employed/Employed to Employed.
+- Standardized monthly payment labels' capitalization.
+- Filled missing numeric values with each column's median.
+- Added Credit_Utilization_Review_Flag for values above 1.0; original values retained.
+
+Output rows: 500
+Output columns: 20
+Remaining missing values: 0
+
+Important: Median imputation is a baseline. For model training, calculate imputation
+values from the training set only. Review utilization values above 100% with the
+data owner before deciding whether they are errors or valid over-limit accounts.
